@@ -243,12 +243,18 @@
   .fix span:first-child { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--accent); }
 
   /* How it compares */
-  .cmp { width: 100%; border-collapse: collapse; }
-  .cmp th, .cmp td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
-  .cmp thead th { font-weight: 600; border-bottom-color: var(--fill-2); }
-  .cmp tbody th { font-weight: 500; color: var(--ink); width: 11rem; }
-  .cmp td { color: var(--ink-2); }
-  .cmp .us { background: var(--accent-soft); color: var(--ink); }
+  /* Bolo's column is a raised card; the other two step back */
+  .cmp { width: 100%; border-collapse: separate; border-spacing: 0; }
+  .cmp th, .cmp td { padding: 16px 20px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .cmp thead th { font-weight: 500; color: var(--ink-3); vertical-align: bottom; }
+  .cmp tbody th { font-weight: 500; color: var(--ink-2); width: 11rem; }
+  .cmp td { color: var(--ink-3); }
+  .cmp .us { background: var(--win); color: var(--ink); font-weight: 500; border-inline: 2px solid var(--accent); }
+  .cmp thead .us { padding-top: 20px; border-top: 2px solid var(--accent); border-radius: 14px 14px 0 0; font: 600 1.25rem/1.2 var(--display); }
+  .cmp thead .us span { display: inline-flex; align-items: center; gap: 8px; }
+  .cmp thead .us svg { width: 24px; height: 24px; }
+  .cmp tbody tr:last-child .us { border-bottom: 2px solid var(--accent); border-radius: 0 0 14px 14px; }
+  .cmp tbody tr:last-child th, .cmp tbody tr:last-child td:not(.us) { border-bottom-color: transparent; }
 
   .versions { list-style: none; }
   .versions li { display: grid; grid-template-columns: 4rem 1fr auto; gap: 16px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--line); }
@@ -286,7 +292,9 @@
     .cmp th, .cmp td { border: none; padding: 2px 0; }
     .cmp tbody th { width: auto; margin-bottom: 6px; }
     .cmp td::before { content: attr(data-l) ": "; color: var(--ink-3); }
-    .cmp .us { background: none; font-weight: 600; }
+    .cmp td.us::before { color: var(--accent-ink); }
+    .cmp .us, .cmp tbody tr:last-child .us { background: none; border: none; border-radius: 0; color: var(--ink); font-weight: 600; }
+    .cmp tbody tr:last-child th, .cmp tbody tr:last-child td:not(.us) { border-bottom-color: transparent; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -402,7 +410,7 @@
     <section class="wide" aria-labelledby="h-cmp">
       <h2 id="h-cmp">How it compares</h2>
       <table class="cmp">
-        <thead><tr><td></td><th scope="col" class="us">Bolo</th><th scope="col">Subscription apps</th><th scope="col">Local Whisper apps</th></tr></thead>
+        <thead><tr><td></td><th scope="col" class="us"><span><svg viewBox="0 0 256 256" aria-hidden="true"><g transform="translate(-8 -9)"><polygon fill="#F29B0C" points="198,66 252,88 222,95 248,106 204,118"/><path class="bird" fill-rule="evenodd" d="M20 216L158 64L184 58L204 70L210 100L198 150L166 190L116 208L62 212L48.3 213.3L150 128L140 124L23.1 215.7Z M195.5 80A5.5 5.5 0 1 1 184.5 80A5.5 5.5 0 1 1 195.5 80Z"/><polygon fill="#FFCE2E" points="178,64 184,82 136,114"/></g></svg>Bolo</span></th><th scope="col">Subscription apps</th><th scope="col">Local Whisper apps</th></tr></thead>
         <tbody>
           <tr><th scope="row">Price</th><td class="us" data-l="Bolo"><span lang="bn">৳</span>1,499 once, plus your free Gemini key</td><td data-l="Subscription apps">A monthly fee, often after a small free limit</td><td data-l="Local Whisper apps">Free, or paid once</td></tr>
           <tr><th scope="row">Download</th><td class="us" data-l="Bolo">2 MB installer, no speech model</td><td data-l="Subscription apps">No speech model</td><td data-l="Local Whisper apps">A speech model of hundreds of MB to a few GB</td></tr>
