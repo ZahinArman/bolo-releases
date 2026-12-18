@@ -184,8 +184,9 @@
   .notes li { padding: 16px 20px; }
   .notes li + li { border-top: 1px solid var(--line); }
   .notes p, .privacy li { color: var(--ink-2); }
-  .quote { margin: 0; }
-  .quote::before { content: "\201C"; display: block; height: 40px; font: 700 5.5rem/1 var(--display); color: var(--accent); }
+  .quote { margin: 0; position: relative; }
+  .quote::before { content: "\201C"; display: block; height: 44px; font: 400 4.5rem/1 Georgia, "Times New Roman", serif; color: var(--accent); }
+  @media (min-width: 900px) { .quote::before { position: absolute; left: -44px; top: -6px; height: auto; } }
   .quote blockquote { margin: 0; }
   .quote blockquote p { color: var(--ink); font-size: 1.1875rem; line-height: 1.65; }
   .quote blockquote p + p { margin-top: 16px; }
