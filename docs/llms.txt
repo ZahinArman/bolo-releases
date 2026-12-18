@@ -1,16 +1,16 @@
 # Bolo
 
-> Bolo is free dictation for Windows 10 and 11. Hold Left Ctrl + Left Alt, speak in any language (or mix several in one sentence), let go, and Bolo types it wherever the cursor is. Current version: 1.1.1 (18 December 2026).
+> Bolo is dictation for Windows 10 and 11. Hold Left Ctrl + Left Alt, speak in any language (or mix several in one sentence), let go, and Bolo types it wherever the cursor is. ৳999, paid once on SupportKori (coming soon), updates included. Current version: 1.1.1 (18 December 2026).
 
 ## Facts
 
-- Uses Google's Gemini API with the user's own free API key. No Bolo server, no tracking. The key is encrypted with Windows DPAPI.
+- Uses Google's Gemini API with the user's own Gemini API key (free to make). No Bolo server. The key is encrypted with Windows DPAPI.
 - On Gemini's free tier, Google may use and review what is sent.
+- Drops filler words, keeps only the final version when the speaker corrects themselves, fixes punctuation. Personal dictionary and Always replace fixes.
 - Hands-free: tap Space while holding the keys; press the keys again to finish; Esc cancels.
-- Install: 2.1 MB setup, no admin rights. A portable zip is also available. Not code-signed, so SmartScreen may warn: More info, Run anyway.
+- Not code-signed yet, so SmartScreen may warn: More info, Run anyway.
 
 ## Links
 
-- [Website and releases](https://zahinarman.github.io/bolo-releases/)
-- [Download Bolo 1.1.1](https://github.com/ZahinArman/bolo-releases/releases/download/v1.1.1/Bolo-Setup-1.1.1.exe)
-- [All releases](https://github.com/ZahinArman/bolo-releases/releases)
+- [Website](https://zahinarman.github.io/bolo-releases/)
+- [Release notes](https://github.com/ZahinArman/bolo-releases/releases)

@@ -1,5 +1,5 @@
 # Bolo
 
-Free dictation for Windows. Speak any language, or mix them. Bolo types it.
+Dictation for Windows. Speak any language, or mix them. Bolo types it.
 
-[Download and details](https://zahinarman.github.io/bolo-releases/) · Problems: open an issue here. The app's source is private.
+[See the Bolo page](https://zahinarman.github.io/bolo-releases/). Release notes are under Releases. Problems: open an issue here.

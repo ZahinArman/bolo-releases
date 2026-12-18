@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bolo: free dictation for Windows, any language</title>
-<meta name="description" content="Free dictation for Windows. Speak any language, or mix them. Hold Left Ctrl + Left Alt, speak, let go.">
+<title>Bolo: dictation for Windows, any language</title>
+<meta name="description" content="Dictation for Windows in any language, or several mixed. Hold Left Ctrl + Left Alt, speak, let go. ৳999, paid once.">
 <link rel="canonical" href="https://zahinarman.github.io/bolo-releases/">
 <meta name="author" content="Zahin Arman">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="Bolo">
 <meta property="og:url" content="https://zahinarman.github.io/bolo-releases/">
 <meta property="og:title" content="Bolo: speak any language, or mix them">
-<meta property="og:description" content="Free dictation for Windows. Hold a key, speak, let go.">
+<meta property="og:description" content="Dictation for Windows. Hold a key, speak, let go.">
 <!-- og:image goes here once media/bolo-launch-poster.jpg exists:
 <meta property="og:image" content="https://zahinarman.github.io/bolo-releases/media/bolo-launch-poster.jpg">
 <meta property="og:image:width" content="1920">
@@ -20,7 +20,7 @@
 -->
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Bolo: speak any language, or mix them">
-<meta name="twitter:description" content="Free dictation for Windows. Hold a key, speak, let go.">
+<meta name="twitter:description" content="Dictation for Windows. Hold a key, speak, let go.">
 <!-- twitter:image goes here once media/bolo-launch-poster.jpg exists (then change twitter:card to summary_large_image):
 <meta name="twitter:image" content="https://zahinarman.github.io/bolo-releases/media/bolo-launch-poster.jpg">
 -->
@@ -30,15 +30,13 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Bolo",
-  "description": "Free Windows dictation in any language, including several mixed in one sentence. Hold Left Ctrl + Left Alt, speak, let go. Uses your own free Gemini API key.",
+  "description": "Windows dictation in any language, including several mixed in one sentence. Hold Left Ctrl + Left Alt, speak, let go. Uses your own free Gemini API key.",
   "url": "https://zahinarman.github.io/bolo-releases/",
-  "downloadUrl": "https://github.com/ZahinArman/bolo-releases/releases/download/v1.1.1/Bolo-Setup-1.1.1.exe",
   "operatingSystem": "Windows 10, Windows 11",
   "applicationCategory": "ProductivityApplication",
-  "isAccessibleForFree": true,
+  "isAccessibleForFree": false,
   "softwareVersion": "1.1.1",
   "datePublished": "2026-12-18",
-  "fileSize": "2.1MB",
   "featureList": [
     "Hold Left Ctrl + Left Alt to dictate into any app",
     "Any language, or several mixed in one sentence",
@@ -47,7 +45,7 @@
     "Personal dictionary and Always replace fixes",
     "No Bolo server, no tracking; API key encrypted with Windows DPAPI"
   ],
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "offers": { "@type": "Offer", "price": "999", "priceCurrency": "BDT" },
   "author": { "@type": "Person", "name": "Zahin Arman", "url": "https://github.com/ZahinArman" }
 }
 </script>
@@ -119,6 +117,8 @@
   .btn svg { width: 18px; height: 18px; }
   .btn:hover { background: var(--accent-hover); }
   .btn:active { transform: scale(.98); }
+  .btn.soon { background: var(--fill); color: var(--ink-2); cursor: default; }
+  .btn.soon:active { transform: none; }
   .meta { font-size: .875rem; color: var(--ink-3); line-height: 1.6; }
   .meta a { color: var(--ink-2); }
 
@@ -185,6 +185,23 @@
   .notes li { padding: 16px 20px; }
   .notes li + li { border-top: 1px solid var(--line); }
   .notes p, .privacy li { color: var(--ink-2); }
+  .why p { color: var(--ink-2); font-size: 1.0625rem; }
+  .why p + p { margin-top: 16px; }
+  .why .sign { color: var(--ink); font-weight: 500; }
+  .does { list-style: none; display: grid; gap: 16px; margin-bottom: 32px; }
+  .does li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; }
+  .does svg { width: 18px; height: 18px; margin-top: 4px; fill: none; stroke: var(--accent-ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .does p { color: var(--ink-2); }
+  .does strong { color: var(--ink); }
+  details { border-top: 1px solid var(--line); }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; font-weight: 500; transition: color .16s var(--ease); }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--accent-ink); }
+  summary h3 { font: inherit; }
+  summary svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--ease); }
+  details[open] summary svg { transform: rotate(180deg); }
+  .fold { padding-bottom: 20px; color: var(--ink-2); }
   .notes strong { color: var(--ink); }
 
   .keys { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
@@ -248,15 +265,12 @@
   <main id="main">
     <div class="hero">
       <div>
-        <p class="ver"><b>Bolo <span class="num">1.1.1</span></b></p>
+        <p class="ver"><b>Bolo <span class="num">1.1.1</span></b> · for Windows 10 and 11</p>
         <h1>Speak any language, or mix them. Bolo types it.</h1>
-        <p class="lead">Hold <span class="combo"><kbd>Left Ctrl</kbd> + <kbd>Left Alt</kbd></span>, speak, let go.</p>
+        <p class="lead">Hold <span class="combo"><kbd>Left Ctrl</kbd> + <kbd>Left Alt</kbd></span>, speak, let go. Bolo types what you said wherever your cursor is, in any app. Switch languages mid-sentence and it keeps up.</p>
         <div class="act">
-          <a class="btn" href="https://github.com/ZahinArman/bolo-releases/releases/download/v1.1.1/Bolo-Setup-1.1.1.exe">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-            Download for Windows
-          </a>
-          <p class="meta"><span class="num">2.1 MB</span> · Windows 10 and 11 · free · <a href="https://github.com/ZahinArman/bolo-releases/releases/download/v1.1.1/Bolo-1.1.1-portable.zip">portable zip</a></p>
+          <span class="btn soon" aria-disabled="true">Coming soon on SupportKori</span>
+          <p class="meta"><span class="num"><span lang="bn">৳</span>999</span>, paid once · updates included</p>
         </div>
       </div>
 
@@ -296,31 +310,68 @@
     </figure>
     -->
 
-    <section aria-labelledby="h-before">
-      <h2 id="h-before">Before you install</h2>
-      <ol class="notes">
-        <li><p><strong>Windows may warn you.</strong> Click <kbd>More info</kbd>, then <kbd>Run anyway</kbd>. The installer isn't signed yet (<a href="https://github.com/ZahinArman/bolo-releases/releases/download/v1.1.1/SHA256SUMS.txt">checksums</a>).</p></li>
-        <li><p><strong>You need a free Gemini key.</strong> Get one at <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a>. Bolo asks for it once.</p></li>
-      </ol>
+    <section class="why" aria-labelledby="h-why">
+      <h2 id="h-why">Why I made Bolo</h2>
+      <p>Wispr Flow is great. But its free plan runs out fast, about one long Claude chat's worth of talking, and after that it's a monthly subscription.</p>
+      <p>I wanted the same thing without paying every month: hold a key, talk, get clean text. I tried a lot of other tools. None of them came close, especially when I mixed languages. So I built my own.</p>
+      <p>I've used Bolo pretty much every day since. My friends use it too, and they liked it enough that I'm opening it up. One payment, no subscription.</p>
+      <p class="sign">Zahin</p>
     </section>
 
-    <section aria-labelledby="h-use">
-      <h2 id="h-use">Keys</h2>
+    <section aria-labelledby="h-does">
+      <h2 id="h-does">What it does</h2>
+      <ul class="does">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+          <p><strong>Types where you are.</strong> Messenger, Word, Gmail, a code editor: anywhere you can paste.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          <p><strong>Any language, mixed.</strong> Start a sentence in one language and finish it in another. Each word stays in its own script.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <p><strong>Cleans up as it goes.</strong> Drops the "um"s, keeps only the fix when you correct yourself, and sorts out punctuation.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <p><strong>Learns your words.</strong> Add names and brands to Personal dictionary. If one still comes out wrong, Always replace fixes it every time.</p></li>
+      </ul>
       <table class="keys">
         <tbody>
           <tr><th scope="row">Dictate</th><td>Hold <span class="combo"><kbd>Left Ctrl</kbd> + <kbd>Left Alt</kbd></span>, speak, let go</td></tr>
-          <tr><th scope="row">Hands-free</th><td>While holding, tap <kbd>Space</kbd>. Press the keys again to finish</td></tr>
+          <tr><th scope="row">Hands-free</th><td>While holding, tap <kbd>Space</kbd>, let go and keep talking. Press the keys again to finish</td></tr>
           <tr><th scope="row">Cancel</th><td><kbd>Esc</kbd></td></tr>
+          <tr><th scope="row">Change the keys</th><td>Bolo → Settings → Talk key</td></tr>
         </tbody>
       </table>
+    </section>
+
+    <section aria-labelledby="h-before">
+      <h2 id="h-before">Before you install</h2>
+      <ol class="notes">
+        <li><p><strong>You need a Gemini API key.</strong> Bolo turns your voice into text with Google's Gemini, using your own key, so there's no Bolo server in the middle. Making a key is free at <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a>. Bolo asks for it the first time it opens.</p></li>
+        <li><p><strong>Windows may warn you.</strong> The installer isn't code-signed yet, so SmartScreen can say "Windows protected your PC". Click <kbd>More info</kbd>, then <kbd>Run anyway</kbd>.</p></li>
+      </ol>
     </section>
 
     <section aria-labelledby="h-privacy">
       <h2 id="h-privacy">Privacy</h2>
       <ul class="privacy">
-        <li>Your voice goes straight to Google's Gemini with your key. There's no Bolo server.</li>
-        <li>On the free tier, Google may use and review what you send (<a href="https://ai.google.dev/gemini-api/terms">terms</a>). Use a paid key for anything private.</li>
+        <li>Your voice goes from your PC straight to Google's Gemini, with your key. Nothing passes through me.</li>
+        <li>On Gemini's free tier, Google may use and review what you send (<a href="https://ai.google.dev/gemini-api/terms">terms</a>). Use a paid key for anything private.</li>
+        <li>Bolo watches the keyboard for one thing: your talk key. It doesn't record what you type.</li>
+        <li>Recordings aren't saved. Your key is encrypted with Windows, so only your account on that PC can read it.</li>
       </ul>
+    </section>
+
+    <section aria-labelledby="h-faq">
+      <h2 id="h-faq">Questions</h2>
+      <div class="faq">
+        <details><summary><h3>What do I get for <span lang="bn">৳</span>999?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="fold"><p>Bolo and every update after it. You pay once. The Gemini key is separate and free to make.</p></div></details>
+        <details><summary><h3>Why doesn't the text show up in some apps?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="fold"><p>Windows won't let a normal app type into an app running as administrator. Your text isn't lost: open Bolo, click <kbd>Copy</kbd> next to it, and paste it yourself.</p></div></details>
+        <details><summary><h3>It says the microphone can't be used</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="fold"><p>Windows Settings → Privacy &amp; security → Microphone, then turn on access for desktop apps.</p></div></details>
+        <details><summary><h3>It stopped working after a lot of use</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="fold"><p>You probably hit Gemini's free limit. Wait a bit, or pick another model in Bolo → Settings → Load models.</p></div></details>
+        <details><summary><h3>How do I uninstall it?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="fold"><p>Windows Settings → Apps → Bolo → Uninstall. It asks if you want your settings deleted too.</p></div></details>
+      </div>
     </section>
 
     <section aria-labelledby="h-old">
