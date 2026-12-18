@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Bolo's moyna (hill myna): straight cuts only, the back one straight spine, a knife-cut along the wing.
+       Source of the app and tray icons: run tools\make-icon.ps1 after changing it. -->
+  <g transform="translate(-8 -9)">
+    <polygon fill="#F29B0C" points="198,66 252,88 222,95 248,106 204,118"/>
+    <path fill="#141414" fill-rule="evenodd" d="M20 216L158 64L184 58L204 70L210 100L198 150L166 190L116 208L62 212L48.3 213.3L150 128L140 124L23.1 215.7Z M195.5 80A5.5 5.5 0 1 1 184.5 80A5.5 5.5 0 1 1 195.5 80Z"/>
+    <polygon fill="#FFCE2E" points="178,64 184,82 136,114"/>
+  </g>
+</svg>

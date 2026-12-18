@@ -1,0 +1,20 @@
+# Bolo
+
+> Bolo is a free Windows dictation app. Hold a key, speak, and let go; Bolo types what you said wherever your cursor is, in English, Bangla, or both mixed. Current version: 1.1.1 (18 December 2026).
+
+## Facts
+
+- What it does: System-tray dictation for Windows 10 and 11. Hold Left Ctrl + Left Alt to speak, or tap Space while holding for hands-free mode.
+- Languages: English, Bangla, and both mixed in one sentence; Bangla stays in Bangla script. Removes filler words, applies self-corrections, and fixes punctuation.
+- Cost: Free. Transcription uses Google's Gemini API with your own free API key.
+- Install: 2.1 MB setup file, no admin rights needed. A portable zip is also available.
+- Privacy: Voice goes straight from your PC to Google's Gemini API using your key. No Bolo server and no tracking. API key is encrypted with Windows DPAPI. On Gemini's free tier, Google may use what you send to improve its products and people may review it.
+- Customisation: Changeable talk key, personal dictionary, and "Always replace" word fixes.
+
+## Links
+
+- [Website and release notes](https://zahinarman.github.io/bolo-releases/)
+- [Download Bolo 1.1.1 for Windows](https://github.com/ZahinArman/bolo-releases/releases/download/v1.1.1/Bolo-Setup-1.1.1.exe)
+- [Portable zip](https://github.com/ZahinArman/bolo-releases/releases/download/v1.1.1/Bolo-1.1.1-portable.zip)
+- [Checksums (SHA256SUMS.txt)](https://github.com/ZahinArman/bolo-releases/releases/download/v1.1.1/SHA256SUMS.txt)
+- [All releases](https://github.com/ZahinArman/bolo-releases/releases)
