@@ -184,9 +184,13 @@
   .notes li { padding: 16px 20px; }
   .notes li + li { border-top: 1px solid var(--line); }
   .notes p, .privacy li { color: var(--ink-2); }
-  .why p { color: var(--ink-2); font-size: 1.0625rem; }
-  .why p + p { margin-top: 16px; }
-  .why .sign { color: var(--ink); font-weight: 500; }
+  .quote { margin: 0; }
+  .quote::before { content: "\201C"; display: block; height: 40px; font: 700 5.5rem/1 var(--display); color: var(--accent); }
+  .quote blockquote { margin: 0; }
+  .quote blockquote p { color: var(--ink); font-size: 1.1875rem; line-height: 1.65; }
+  .quote blockquote p + p { margin-top: 16px; }
+  .quote figcaption { display: flex; align-items: center; gap: 12px; margin-top: 24px; color: var(--ink); font-weight: 600; }
+  .quote figcaption::before { content: ""; width: 24px; height: 2px; background: var(--accent); }
   details { border-top: 1px solid var(--line); }
   details:last-of-type { border-bottom: 1px solid var(--line); }
   summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; font-weight: 500; transition: color .16s var(--ease); }
@@ -424,10 +428,14 @@
 
     <section class="why" aria-labelledby="h-why">
       <h2 id="h-why">Why I made Bolo</h2>
-      <p>Wispr Flow is great. But its free plan runs out fast, about one long Claude chat's worth of talking, and after that it's a monthly subscription.</p>
-      <p>I wanted the same thing without paying every month: hold a key, talk, get clean text. I tried a lot of other tools. None of them came close, especially when I mixed languages. So I built my own.</p>
-      <p>I've used Bolo pretty much every day since. My friends use it too, and they liked it enough that I'm opening it up. One payment, no subscription.</p>
-      <p class="sign">Zahin</p>
+      <figure class="quote">
+        <blockquote>
+          <p>Wispr Flow is great. But its free plan runs out fast, about one long Claude chat's worth of talking, and after that it's a monthly subscription.</p>
+          <p>I wanted the same thing without paying every month: hold a key, talk, get clean text. I tried a lot of other tools. None of them came close, especially when I mixed languages. So I built my own.</p>
+          <p>I've used Bolo pretty much every day since. My friends use it too, and they liked it enough that I'm opening it up. One payment, no subscription.</p>
+        </blockquote>
+        <figcaption>Zahin Arman</figcaption>
+      </figure>
     </section>
 
     <section aria-labelledby="h-before">
