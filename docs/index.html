@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bolo: free English and Bangla dictation for Windows</title>
-<meta name="description" content="Hold a key, speak, let go. Bolo types what you said wherever your cursor is, in English, Bangla, or both. Free for Windows 10 and 11.">
+<meta name="description" content="Hold Left Ctrl + Left Alt, speak, let go. Bolo types what you said in any app, in English, Bangla or both. Free for Windows 10 and 11, with your own Gemini key.">
 <link rel="canonical" href="https://zahinarman.github.io/bolo-releases/">
 <meta name="author" content="Zahin Arman">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bolo">
 <meta property="og:url" content="https://zahinarman.github.io/bolo-releases/">
-<meta property="og:title" content="Bolo: free English and Bangla dictation for Windows">
-<meta property="og:description" content="Hold a key, speak, let go. Bolo types what you said wherever your cursor is, in English, Bangla, or both.">
+<meta property="og:title" content="Bolo: say it in English, Bangla or both">
+<meta property="og:description" content="Free dictation for Windows. Hold a key, speak, let go, and Bolo types it wherever your cursor is.">
 <!-- og:image goes here once media/bolo-launch-poster.jpg exists:
 <meta property="og:image" content="https://zahinarman.github.io/bolo-releases/media/bolo-launch-poster.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
 -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Bolo: free English and Bangla dictation for Windows">
-<meta name="twitter:description" content="Hold a key, speak, let go. Bolo types what you said wherever your cursor is, in English, Bangla, or both.">
-<!-- twitter:image goes here once media/bolo-launch-poster.jpg exists (change twitter:card to summary_large_image):
+<meta name="twitter:title" content="Bolo: say it in English, Bangla or both">
+<meta name="twitter:description" content="Free dictation for Windows. Hold a key, speak, let go, and Bolo types it wherever your cursor is.">
+<!-- twitter:image goes here once media/bolo-launch-poster.jpg exists (then change twitter:card to summary_large_image):
 <meta name="twitter:image" content="https://zahinarman.github.io/bolo-releases/media/bolo-launch-poster.jpg">
 -->
 <link rel="alternate" type="text/plain" title="Bolo summary for AI assistants" href="https://zahinarman.github.io/bolo-releases/llms.txt">
@@ -30,7 +30,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Bolo",
-  "description": "Hold a key, speak, let go. Bolo types what you said wherever your cursor is, in English, Bangla, or both mixed. Free Windows dictation using your own free Gemini API key.",
+  "description": "Free Windows dictation. Hold Left Ctrl + Left Alt, speak, let go, and Bolo types what you said wherever your cursor is, in English, Bangla or both mixed. Uses your own free Gemini API key.",
   "url": "https://zahinarman.github.io/bolo-releases/",
   "downloadUrl": "https://github.com/ZahinArman/bolo-releases/releases/download/v1.1.1/Bolo-Setup-1.1.1.exe",
   "operatingSystem": "Windows 10, Windows 11",
@@ -41,301 +41,221 @@
   "fileSize": "2.1MB",
   "featureList": [
     "Hold Left Ctrl + Left Alt to dictate into any app",
-    "Understands English, Bangla, and both mixed in one sentence, keeping Bangla in Bangla script",
-    "Removes filler words, applies self-corrections, and fixes punctuation",
-    "Hands-free mode and custom talk key",
+    "English, Bangla, and both mixed in one sentence; Bangla stays in Bangla script",
+    "Drops filler words, follows self-corrections, fixes punctuation",
+    "Hands-free mode and a changeable talk key",
     "Personal dictionary and Always replace fixes",
-    "System tray app with recent dictations and Copy",
-    "No Bolo server and no tracking; API key encrypted with Windows DPAPI"
+    "No Bolo server, no tracking; API key encrypted with Windows DPAPI"
   ],
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "author": {
-    "@type": "Person",
-    "name": "Zahin Arman",
-    "url": "https://github.com/ZahinArman"
-  }
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Zahin Arman", "url": "https://github.com/ZahinArman" }
 }
 </script>
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="media/bolo.svg" type="image/svg+xml">
 <style>
   :root {
-    --bg: #F3F0E8;
-    --surface: #FAF8F3;
-    --fill: #E9E4D8;
-    --fill-2: #DCD6C8;
-    --ink: #141414;
-    --ink-2: #524E46;
-    --ink-3: #69645A;
+    --bg: #F3F0E8; --surface: #FBF9F4; --fill: #E9E4D8; --fill-2: #DCD6C8;
+    --ink: #141414; --ink-2: #4F4B44; --ink-3: #6A655B;
     --line: rgba(20, 20, 20, .09);
-    --accent: #F29B0C;
-    --accent-hover: #DF8D08;
-    --accent-ink: #8A5100;
-    --accent-soft: rgba(242, 155, 12, .16);
-    --on-accent: #141414;
-    --bird-body: #141414;
-    --shadow: 0 1px 2px rgba(20, 20, 20, .06), 0 8px 24px rgba(20, 20, 20, .08);
+    --accent: #F29B0C; --accent-hover: #E08C05; --accent-ink: #8A5100; --accent-soft: rgba(242, 155, 12, .18);
+    --on-accent: #141414; --bird: #141414;
+    --desk: #E4DED1; --win: #FFFFFF; --win-bar: #F6F3EC;
+    --shadow-win: 0 1px 2px rgba(20, 20, 20, .06), 0 12px 32px rgba(20, 20, 20, .10);
     --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
-    --bn: "Nirmala UI", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    --bn: "Nirmala UI", "Noto Sans Bengali", "Segoe UI", system-ui, sans-serif;
     --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
-    --r-xs: 4px;
-    --r-sm: 8px;
-    --r-md: 12px;
-    --r-lg: 16px;
     --ease: cubic-bezier(.22, 1, .36, 1);
-    --col: 44rem;
+    --page: 68rem; --col: 44rem;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #141414;
-      --surface: #1C1B19;
-      --fill: #262421;
-      --fill-2: #35322E;
-      --ink: #F3F0E8;
-      --ink-2: #B8B2A6;
-      --ink-3: #969084;
+      --bg: #141414; --surface: #1C1B19; --fill: #262421; --fill-2: #35322E;
+      --ink: #F3F0E8; --ink-2: #B8B2A6; --ink-3: #969084;
       --line: rgba(243, 240, 232, .09);
-      --accent: #F29B0C;
-      --accent-hover: #F7AA2B;
-      --accent-ink: #F29B0C;
-      --accent-soft: rgba(242, 155, 12, .16);
-      --on-accent: #141414;
-      --bird-body: #F3F0E8;
-      --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 10px 28px rgba(0, 0, 0, .4);
+      --accent-hover: #F7AA2B; --accent-ink: #F29B0C; --accent-soft: rgba(242, 155, 12, .16);
+      --bird: #F3F0E8;
+      --desk: #1C1B19; --win: #262421; --win-bar: #2C2A27;
+      --shadow-win: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px rgba(0, 0, 0, .35);
     }
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; scrollbar-color: var(--fill-2) var(--bg); caret-color: var(--accent); }
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font: 400 1rem/1.6 var(--sans);
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--ink); font: 400 1rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
   :lang(bn) { font-family: var(--bn); }
-  ::selection { background: var(--accent-soft); color: var(--ink); }
-  ::-webkit-scrollbar { width: 12px; }
-  ::-webkit-scrollbar-thumb { background: var(--fill-2); border-radius: 12px; border: 3px solid var(--bg); }
-  :focus { outline: none; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--r-xs); }
-  img, video { display: block; max-width: 100%; }
-  svg { flex: none; }
+  ::selection { background: var(--accent-soft); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
   .num { font-variant-numeric: tabular-nums; }
-  .moyna-body { fill: var(--bird-body); }
+  .bird { fill: var(--bird); }
 
-  a {
-    color: inherit;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-    transition: text-decoration-color .16s var(--ease), color .16s var(--ease);
-  }
+  a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+      text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: text-decoration-color .16s var(--ease); }
   a:hover { text-decoration-color: currentColor; }
 
-  .skip {
-    position: absolute; left: 16px; top: -64px;
-    background: var(--ink); color: var(--bg);
-    padding: 8px 16px; border-radius: var(--r-sm); text-decoration: none; z-index: 2;
-  }
+  .skip { position: absolute; left: 16px; top: -64px; background: var(--ink); color: var(--bg); padding: 8px 16px; border-radius: 8px; text-decoration: none; z-index: 2; }
   .skip:focus { top: 16px; }
 
-  .page { width: min(100% - 48px, var(--col)); margin-inline: auto; }
+  .page { width: min(100% - 48px, var(--page)); margin-inline: auto; }
+  main > section, .film { max-width: var(--col); }
 
   /* Nav */
   .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .brand {
-    display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
-    font-size: 1.0625rem; font-weight: 600; line-height: 1;
-  }
+  .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 1.0625rem; font-weight: 600; line-height: 1; }
   .brand svg { width: 28px; height: 28px; }
-  .navlink {
-    display: inline-flex; align-items: center; gap: 8px; font-size: .9375rem; color: var(--ink-2);
-    text-decoration: none; padding: 8px 12px; margin-right: -12px; border-radius: var(--r-sm);
-    transition: background-color .16s var(--ease), color .16s var(--ease);
-  }
-  .navlink:hover { background: var(--fill); color: var(--ink); }
-  .navlink svg { width: 18px; height: 18px; }
+  .nav a:not(.brand) { font-size: .9375rem; color: var(--ink-2); }
 
-  /* Head */
-  .head { padding: 48px 0 32px; }
-  .title-row { display: flex; align-items: center; gap: 16px; }
-  .title-row .mark { width: 48px; height: 48px; }
-  h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); font-weight: 600; line-height: 1.06; letter-spacing: -.025em; }
-  h1 .ver { color: var(--ink-3); font-weight: 400; }
-  .origin { margin-top: 8px; font-size: .875rem; color: var(--ink-3); }
-  .lead { margin-top: 16px; font-size: 1.1875rem; line-height: 1.5; color: var(--ink-2); max-width: 34em; text-wrap: pretty; }
-  .act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px;
-    border-radius: var(--r-sm); text-decoration: none; font-weight: 600; font-size: 1rem;
-    background: var(--accent); color: var(--on-accent);
-    box-shadow: 0 1px 2px rgba(20, 20, 20, .14);
-    transition: background-color .16s var(--ease), transform .16s var(--ease);
-  }
-  .btn svg { width: 18px; height: 18px; transition: transform .18s var(--ease); }
+  /* Hero: text on the left, Bolo at work on the right */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 64px; align-items: center; padding: 64px 0 32px; }
+  .ver { font-size: .875rem; color: var(--ink-3); }
+  .ver b { font-weight: 500; color: var(--ink-2); }
+  h1 { margin-top: 12px; font: 500 clamp(2.25rem, 4.4vw, 3.5rem)/1.06 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+  .lead { margin-top: 20px; font-size: 1.125rem; line-height: 1.6; color: var(--ink-2); max-width: 32rem; text-wrap: pretty; }
+  .act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 32px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 10px;
+         text-decoration: none; font-weight: 600; background: var(--accent); color: var(--on-accent);
+         transition: background-color .16s var(--ease), transform .12s var(--ease); }
+  .btn svg { width: 18px; height: 18px; }
   .btn:hover { background: var(--accent-hover); }
-  .btn:hover svg { transform: translateY(2px); }
   .btn:active { transform: scale(.98); }
-  .meta { font-size: .875rem; color: var(--ink-3); line-height: 1.5; }
-  .meta span + span::before, .sub-act span + span::before { content: "·"; margin: 0 8px; color: var(--ink-3); }
-  .sub-act { margin-top: 12px; font-size: .875rem; color: var(--ink-3); line-height: 1.5; }
-  .sub-act a { color: var(--ink-2); }
+  .meta { font-size: .875rem; color: var(--ink-3); line-height: 1.6; }
+  .meta a { color: var(--ink-2); }
+  .origin { margin-top: 24px; font-size: .875rem; color: var(--ink-3); }
 
-  /* Film (kept ready for when the launch video is uncommented) */
-  .film {
-    margin: 8px 0 0; border-radius: var(--r-lg); overflow: hidden;
-    background: #141414; box-shadow: var(--shadow); aspect-ratio: 16 / 9;
-  }
-  .film video { width: 100%; height: 100%; object-fit: cover; }
+  /* The moment: a desk, a message window, Bolo's pill */
+  .demo { position: relative; }
+  .desk { position: relative; background: var(--desk); border-radius: 16px; padding: 32px 32px 88px; overflow: hidden; }
+  .win { background: var(--win); border-radius: 10px; box-shadow: var(--shadow-win); overflow: hidden; }
+  .win-bar { display: flex; align-items: center; justify-content: space-between; height: 36px; padding: 0 12px 0 16px;
+             background: var(--win-bar); border-bottom: 1px solid var(--line); font-size: .8125rem; color: var(--ink-3); }
+  .win-ctl { display: flex; gap: 16px; }
+  .win-ctl svg { width: 10px; height: 10px; stroke: var(--ink-3); }
+  .win-to { padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: .875rem; color: var(--ink-3); }
+  .win-to span { color: var(--ink); margin-left: 8px; }
+  .win-body { min-height: 9.5rem; padding: 16px; font-size: 1.0625rem; line-height: 1.7; }
+  .said span[lang="en"] { font-family: var(--sans); }
+  .c0 { opacity: 0; margin-left: 0; margin-right: -3.5px; }
+  .caret { display: inline-block; width: 1.5px; height: 1.15em; margin-left: 2px; vertical-align: -.2em; background: var(--ink); }
+  .pill { position: absolute; left: 0; right: 0; bottom: 28px; margin-inline: auto; width: fit-content;
+          display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 18px 0 16px; border-radius: 18px;
+          background: #18181B; color: #fff; font: 600 .8125rem/1 "Segoe UI", system-ui, sans-serif;
+          box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 6px 16px rgba(0, 0, 0, .18); opacity: 0; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #EF4444; }
+  .labels { display: grid; }
+  .labels span { grid-area: 1 / 1; }
+  .labels .l2 { opacity: 0; }
+  .keys-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: .8125rem; color: var(--ink-3); }
+  .replay { all: unset; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--ink-3); border-radius: 6px; padding: 4px 6px; margin-right: -6px;
+            transition: color .16s var(--ease); }
+  .replay[hidden] { display: none; }
+  .replay:hover { color: var(--ink); }
+  .replay:focus-visible { outline: 2px solid var(--accent); }
+  .replay svg { width: 14px; height: 14px; }
+
+  /* One run of the demo: hold the keys, listen, write, paste */
+  .play .pill { animation: pill 4.4s var(--ease) both; }
+  .play .dot { animation: dot 4.4s linear both; }
+  .play .l1, .play .c0 { animation: l1 4.4s linear both; }
+  .play .l2 { animation: l2 4.4s linear both; }
+  .play .said { animation: said 4.4s var(--ease) both; }
+  .play .c1 { animation: c1 4.4s linear both; }
+  .play .keys-row kbd { animation: press 4.4s linear both; }
+  @keyframes pill { 0% { opacity: 0; transform: translateY(8px); } 8% { opacity: 1; transform: none; } 80% { opacity: 1; } 88%, 100% { opacity: 0; transform: none; } }
+  @keyframes dot { 0%, 49.9% { background: #EF4444; } 50%, 100% { background: #FACC15; } }
+  @keyframes l1 { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  @keyframes l2 { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
+  @keyframes c1 { 0%, 56% { opacity: 0; } 56.1%, 100% { opacity: 1; } }
+  @keyframes said { 0%, 56% { opacity: 0; transform: translateY(4px); } 62%, 100% { opacity: 1; transform: none; } }
+  @keyframes press { 0%, 5.9% { transform: none; background: var(--fill); } 6%, 49.9% { transform: translateY(1px); background: var(--accent-soft); } 50%, 100% { transform: none; background: var(--fill); } }
+
+  /* Film: switched on when the launch video exists */
+  .film { margin-top: 32px; border-radius: 16px; overflow: hidden; background: #141414; aspect-ratio: 16 / 9; }
+  .film video { display: block; width: 100%; height: 100%; object-fit: cover; }
 
   /* Sections */
-  section { padding-top: 64px; }
-  h2 { font-size: 1.625rem; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; margin-bottom: 20px; text-wrap: balance; }
-  p + p { margin-top: 12px; }
-  .muted { color: var(--ink-2); }
+  section { padding-top: 80px; }
+  h2 { font: 500 1.75rem/1.2 var(--display); letter-spacing: -.015em; margin-bottom: 24px; }
+  strong { font-weight: 600; }
 
-  /* Keycaps and inline code */
-  kbd {
-    display: inline-block;
-    font-family: var(--sans);
-    font-size: .875em;
-    font-weight: 500;
-    line-height: 1.3;
-    color: var(--ink);
-    background: var(--fill);
-    border: 1px solid var(--line);
-    border-bottom-width: 2px;
-    border-radius: var(--r-xs);
-    padding: 1px 6px;
-    vertical-align: baseline;
-  }
-  code {
-    font-family: var(--mono);
-    font-size: .875em;
-    color: var(--ink);
-    background: var(--fill);
-    border-radius: var(--r-xs);
-    padding: 2px 6px;
-    overflow-wrap: anywhere;
-  }
+  kbd { display: inline-block; font: 500 .875em/1.3 var(--sans); color: var(--ink); background: var(--fill);
+        border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; }
+  code { font: .875em var(--mono); background: var(--fill); border-radius: 4px; padding: 2px 6px; overflow-wrap: anywhere; }
+  .combo { white-space: nowrap; }
 
-  /* Before you install: numbered notes */
-  .notes {
-    list-style: none; background: var(--surface); border-radius: var(--r-md);
-    border: 1px solid var(--line); counter-reset: n;
-  }
+  .notes { list-style: none; counter-reset: n; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
   .notes li { display: grid; grid-template-columns: 28px 1fr; gap: 16px; padding: 20px 24px; counter-increment: n; }
   .notes li + li { border-top: 1px solid var(--line); }
-  .notes li::before {
-    content: counter(n); width: 28px; height: 28px; border-radius: 50%;
-    display: grid; place-items: center; font-weight: 600; font-size: .875rem;
-    background: var(--accent-soft); color: var(--accent-ink);
-    font-variant-numeric: tabular-nums;
-  }
-  .notes strong { display: block; font-weight: 600; margin-bottom: 4px; }
+  .notes li::before { content: counter(n); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+                      font-weight: 600; font-size: .875rem; background: var(--accent-soft); color: var(--accent-ink); }
+  .notes h3 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
   .notes p { color: var(--ink-2); }
 
-  /* How to use: compact key table */
-  .keys {
-    width: 100%; border-collapse: separate; border-spacing: 0;
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
-    overflow: hidden;
-  }
-  .keys th, .keys td { padding: 14px 20px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
-  .keys tr:first-child th, .keys tr:first-child td { border-top: none; }
-  .keys th { width: 12rem; font-weight: 500; color: var(--ink); white-space: nowrap; }
+  .keys { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .keys th, .keys td { padding: 14px 20px; text-align: left; vertical-align: top; }
+  .keys tr + tr th, .keys tr + tr td { border-top: 1px solid var(--line); }
+  .keys th { width: 12rem; font-weight: 500; white-space: nowrap; }
   .keys td { color: var(--ink-2); }
-  .combo { white-space: nowrap; }
-  .use-note { margin-top: 16px; color: var(--ink-2); }
+  .after { margin-top: 16px; color: var(--ink-2); }
 
-  /* What is new */
   .new { list-style: none; display: grid; gap: 20px; }
-  .new li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; align-items: start; }
-  .new svg { width: 18px; height: 18px; margin-top: 4px; color: var(--accent-ink); }
-  .new strong { font-weight: 600; color: var(--ink); }
+  .new li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; }
+  .new svg { width: 18px; height: 18px; margin-top: 4px; fill: none; stroke: var(--accent-ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .new p { color: var(--ink-2); }
+  .new strong { color: var(--ink); }
 
-  /* Privacy list */
   .privacy { list-style: none; display: grid; gap: 12px; }
-  .privacy li { position: relative; padding-left: 16px; color: var(--ink-2); }
-  .privacy li::before {
-    content: ""; position: absolute; left: 0; top: .65em;
-    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
-  }
+  .privacy li { position: relative; padding-left: 20px; color: var(--ink-2); }
+  .privacy li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
-  /* Folded details */
   details { border-top: 1px solid var(--line); }
   details:last-of-type { border-bottom: 1px solid var(--line); }
-  .folds { margin-top: 28px; }
-  summary {
-    list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
-    gap: 16px; padding: 16px 0; font-weight: 500;
-    transition: color .16s var(--ease);
-  }
+  .folds { margin-top: 32px; }
+  summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; font-weight: 500;
+            transition: color .16s var(--ease); }
   summary::-webkit-details-marker { display: none; }
   summary:hover { color: var(--accent-ink); }
-  summary svg { width: 18px; height: 18px; color: var(--ink-3); transition: transform .22s var(--ease); }
-  details[open] summary svg { transform: rotate(180deg); }
-  .fold { padding: 0 0 24px; color: var(--ink-2); }
-  .fold ul { padding-left: 1.2em; display: grid; gap: 8px; }
-  .fold li::marker { color: var(--ink-3); }
-  .fold h3 { font-size: 1rem; font-weight: 600; color: var(--ink); margin: 20px 0 8px; }
-  .fold h3:first-child { margin-top: 0; }
-  details[open] .fold { animation: open .24s var(--ease); }
-  @keyframes open { from { opacity: 0; transform: translateY(-4px); } }
-
-  /* Questions */
   summary h3 { font: inherit; }
-  .faq .fold p { max-width: 38em; }
-  .faq .cmd { display: block; margin-top: 12px; padding: 12px 16px; border-radius: var(--r-sm); }
+  summary svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--ease); }
+  details[open] summary svg { transform: rotate(180deg); }
+  .fold { padding-bottom: 24px; color: var(--ink-2); }
+  .fold ul { padding-left: 1.2em; display: grid; gap: 8px; }
+  .fold h4 { font-size: 1rem; font-weight: 600; color: var(--ink); margin: 20px 0 8px; }
+  .fold h4:first-child { margin-top: 0; }
+  .fold .cmd { display: block; width: fit-content; margin-top: 12px; padding: 12px 16px; border-radius: 8px; }
 
-  /* Earlier versions */
   .versions { list-style: none; }
-  .versions li {
-    display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 16px; align-items: baseline;
-    padding: 16px 0; border-top: 1px solid var(--line);
-  }
+  .versions li { display: grid; grid-template-columns: 4rem 1fr auto; gap: 16px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--line); }
   .versions li:last-child { border-bottom: 1px solid var(--line); }
-  .versions .v { font-weight: 600; }
-  .versions .d { font-size: .875rem; color: var(--ink-3); white-space: nowrap; }
+  .versions a { font-weight: 600; }
   .versions p { color: var(--ink-2); }
+  .versions .d { font-size: .875rem; color: var(--ink-3); white-space: nowrap; }
 
-  /* Footer */
-  footer {
-    margin-top: 80px; padding: 24px 0 48px; border-top: 1px solid var(--line);
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
-    font-size: .875rem; color: var(--ink-3);
-  }
+  footer { margin-top: 96px; padding: 24px 0 48px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+           font-size: .875rem; color: var(--ink-3); }
   footer a { color: var(--ink-2); }
 
+  @media (max-width: 880px) {
+    .hero { grid-template-columns: 1fr; gap: 48px; padding-top: 40px; }
+  }
   @media (max-width: 600px) {
-    .page { width: min(100% - 32px, var(--col)); }
-    .head { padding-top: 32px; }
-    .title-row { gap: 12px; }
-    .title-row .mark { width: 40px; height: 40px; }
-    .lead { font-size: 1.0625rem; }
+    .page { width: min(100% - 32px, var(--page)); }
     .btn { width: 100%; justify-content: center; }
-    .film { border-radius: var(--r-md); }
-    section { padding-top: 48px; }
+    .desk { padding: 16px 16px 76px; border-radius: 12px; }
+    .pill { bottom: 20px; }
+    section { padding-top: 64px; }
     .notes li { padding: 16px; gap: 12px; }
     .keys, .keys tbody, .keys tr, .keys th, .keys td { display: block; width: 100%; }
-    .keys tr { padding: 12px 16px; border-top: 1px solid var(--line); }
-    .keys tr:first-child { border-top: none; }
-    .keys th, .keys td { border: none; padding: 0; white-space: normal; }
+    .keys tr { padding: 12px 16px; }
+    .keys tr + tr { border-top: 1px solid var(--line); }
+    .keys th, .keys td, .keys tr + tr th, .keys tr + tr td { border: none; padding: 0; white-space: normal; }
     .keys th { margin-bottom: 4px; }
     .versions li { grid-template-columns: 1fr auto; gap: 4px 16px; }
     .versions p { grid-column: 1 / -1; grid-row: 2; }
-    .versions .d { grid-column: 2; grid-row: 1; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
+    .replay { display: none; }
   }
 </style>
 </head>
@@ -345,53 +265,57 @@
 <div class="page">
   <header class="nav">
     <a class="brand" href="./" aria-label="Bolo home">
-      <svg viewBox="0 0 256 256" aria-hidden="true">
-        <g transform="translate(-8 -9)">
-          <polygon fill="#F29B0C" points="198,66 252,88 222,95 248,106 204,118"/>
-          <path class="moyna-body" fill-rule="evenodd" d="M20 216L158 64L184 58L204 70L210 100L198 150L166 190L116 208L62 212L48.3 213.3L150 128L140 124L23.1 215.7Z M195.5 80A5.5 5.5 0 1 1 184.5 80A5.5 5.5 0 1 1 195.5 80Z"/>
-          <polygon fill="#FFCE2E" points="178,64 184,82 136,114"/>
-        </g>
-      </svg>
+      <svg viewBox="0 0 256 256" aria-hidden="true"><g transform="translate(-8 -9)"><polygon fill="#F29B0C" points="198,66 252,88 222,95 248,106 204,118"/><path class="bird" fill-rule="evenodd" d="M20 216L158 64L184 58L204 70L210 100L198 150L166 190L116 208L62 212L48.3 213.3L150 128L140 124L23.1 215.7Z M195.5 80A5.5 5.5 0 1 1 184.5 80A5.5 5.5 0 1 1 195.5 80Z"/><polygon fill="#FFCE2E" points="178,64 184,82 136,114"/></g></svg>
       Bolo
     </a>
-    <a class="navlink" href="https://github.com/ZahinArman/bolo-releases/releases">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1"/></svg>
-      All releases
-    </a>
+    <a href="https://github.com/ZahinArman/bolo-releases/releases">All releases</a>
   </header>
 
   <main id="main">
-    <div class="head">
-      <div class="title-row">
-        <svg class="mark" viewBox="0 0 256 256" aria-hidden="true">
-          <g transform="translate(-8 -9)">
-            <polygon fill="#F29B0C" points="198,66 252,88 222,95 248,106 204,118"/>
-            <path class="moyna-body" fill-rule="evenodd" d="M20 216L158 64L184 58L204 70L210 100L198 150L166 190L116 208L62 212L48.3 213.3L150 128L140 124L23.1 215.7Z M195.5 80A5.5 5.5 0 1 1 184.5 80A5.5 5.5 0 1 1 195.5 80Z"/>
-            <polygon fill="#FFCE2E" points="178,64 184,82 136,114"/>
-          </g>
-        </svg>
-        <h1>Bolo <span class="ver num">1.1.1</span></h1>
+    <div class="hero">
+      <div>
+        <p class="ver"><b>Bolo <span class="num">1.1.1</span></b> · for Windows 10 and 11</p>
+        <h1>Say it in English, Bangla or both. Bolo types it.</h1>
+        <p class="lead">Hold <span class="combo"><kbd>Left Ctrl</kbd> + <kbd>Left Alt</kbd></span>, speak, let go. Your words show up wherever the cursor is: Messenger, Word, Gmail, anything. Free, with your own Gemini key.</p>
+        <div class="act">
+          <a class="btn" href="https://github.com/ZahinArman/bolo-releases/releases/download/v1.1.1/Bolo-Setup-1.1.1.exe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+            Download for Windows
+          </a>
+          <p class="meta"><span class="num">2.1 MB</span> · no admin rights · or the <a href="https://github.com/ZahinArman/bolo-releases/releases/download/v1.1.1/Bolo-1.1.1-portable.zip">portable zip</a></p>
+        </div>
+        <p class="origin">Bolo (<span lang="bn">বলো</span>) is Bangla for "speak".</p>
       </div>
-      <p class="origin"><span lang="bn">বলো</span> means "speak" in Bangla</p>
-      <p class="lead">Hold a key, speak, let go. Bolo types what you said wherever your cursor is, in English, Bangla, or both.</p>
-      <div class="act">
-        <a class="btn" href="https://github.com/ZahinArman/bolo-releases/releases/download/v1.1.1/Bolo-Setup-1.1.1.exe">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-          Download for Windows
-        </a>
-        <p class="meta"><span class="num">2.1 MB</span><span>Windows 10 and 11</span><span>Free</span></p>
-      </div>
-      <p class="sub-act">
-        <span><a href="https://github.com/ZahinArman/bolo-releases/releases/download/v1.1.1/Bolo-1.1.1-portable.zip">Portable zip</a></span>
-        <span>No admin rights</span>
-        <span>Uses your own free Gemini API key</span>
-      </p>
+
+      <figure class="demo" id="demo" aria-label="Bolo at work: while you hold the keys a small pill says Listening, then Writing, and your sentence appears in the message box">
+        <div class="desk">
+          <div class="win" aria-hidden="true">
+            <div class="win-bar">
+              <span>New message</span>
+              <span class="win-ctl">
+                <svg viewBox="0 0 10 10" fill="none" stroke-width="1"><path d="M1 5h8"/></svg>
+                <svg viewBox="0 0 10 10" fill="none" stroke-width="1"><rect x="1.5" y="1.5" width="7" height="7"/></svg>
+                <svg viewBox="0 0 10 10" fill="none" stroke-width="1"><path d="m1.5 1.5 7 7m0-7-7 7"/></svg>
+              </span>
+            </div>
+            <div class="win-to">To<span>Rafi</span></div>
+            <div class="win-body"><span class="caret c0"></span><span class="said" lang="bn">কালকের <span lang="en">meeting</span> টা চারটায়। <span lang="en">Slides</span> গুলো আজ রাতেই পাঠিয়ে দিচ্ছি।</span><span class="caret c1"></span></div>
+          </div>
+          <div class="pill" aria-hidden="true"><span class="dot"></span><span class="labels"><span class="l1">Listening…</span><span class="l2">Writing…</span></span></div>
+        </div>
+        <figcaption class="keys-row">
+          <span><kbd>Left Ctrl</kbd> + <kbd>Left Alt</kbd></span>
+          <button class="replay" type="button" id="replay" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            Replay
+          </button>
+        </figcaption>
+      </figure>
     </div>
 
-    <!-- Launch video: uncomment this figure when media/bolo-launch.mp4, media/bolo-launch-poster.jpg, and media/bolo-launch.en.vtt are ready. Its CSS is already in the stylesheet.
+    <!-- Launch video: uncomment this figure once media/bolo-launch.mp4, media/bolo-launch-poster.jpg and media/bolo-launch.en.vtt exist. Its CSS is already in the stylesheet.
     <figure class="film">
-      <video controls playsinline preload="none" poster="media/bolo-launch-poster.jpg" width="1920" height="1080"
-             aria-label="Bolo launch film">
+      <video controls playsinline preload="none" poster="media/bolo-launch-poster.jpg" width="1920" height="1080" aria-label="Bolo launch film">
         <source src="media/bolo-launch.mp4" type="video/mp4">
         <track kind="captions" src="media/bolo-launch.en.vtt" srclang="en" label="English">
         <a href="media/bolo-launch.mp4">Watch the launch film (MP4)</a>
@@ -402,18 +326,14 @@
     <section aria-labelledby="h-before">
       <h2 id="h-before">Before you install</h2>
       <ol class="notes">
-        <li>
-          <div>
-            <strong>Windows can show a warning</strong>
-            <p>The setup file is not code-signed yet, so SmartScreen can say "Windows protected your PC". Click <kbd>More info</kbd>, then <kbd>Run anyway</kbd>. You can check the file against <a href="https://github.com/ZahinArman/bolo-releases/releases/download/v1.1.1/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <strong>You need a free Gemini API key</strong>
-            <p>Bolo asks for it the first time it opens. Get one at <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a>, paste it, and click <kbd>Finish setup</kbd>.</p>
-          </div>
-        </li>
+        <li><div>
+          <h3>Windows might warn you</h3>
+          <p>The installer isn't code-signed yet, so SmartScreen can say "Windows protected your PC". Click <kbd>More info</kbd>, then <kbd>Run anyway</kbd>. Want to be sure it's the real file? Compare it with <a href="https://github.com/ZahinArman/bolo-releases/releases/download/v1.1.1/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
+        </div></li>
+        <li><div>
+          <h3>Get a free Gemini API key</h3>
+          <p>Bolo asks for one the first time it opens. Make one at <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a>, paste it in and click <kbd>Finish setup</kbd>.</p>
+        </div></li>
       </ol>
     </section>
 
@@ -421,71 +341,59 @@
       <h2 id="h-use">How to use</h2>
       <table class="keys">
         <tbody>
-          <tr>
-            <th scope="row">Dictate</th>
-            <td>Hold <span class="combo"><kbd>Left Ctrl</kbd> + <kbd>Left Alt</kbd></span>, speak, let go</td>
-          </tr>
-          <tr>
-            <th scope="row">Hands-free</th>
-            <td>While holding, tap <kbd>Space</kbd>, let go and keep talking. Press <span class="combo"><kbd>Left Ctrl</kbd> + <kbd>Left Alt</kbd></span> again to finish</td>
-          </tr>
-          <tr>
-            <th scope="row">Cancel hands-free</th>
-            <td><kbd>Esc</kbd></td>
-          </tr>
-          <tr>
-            <th scope="row">Change the talk key</th>
-            <td>Bolo → Settings → Talk key → Change</td>
-          </tr>
+          <tr><th scope="row">Dictate</th><td>Hold <span class="combo"><kbd>Left Ctrl</kbd> + <kbd>Left Alt</kbd></span>, speak, let go</td></tr>
+          <tr><th scope="row">Hands-free</th><td>While holding, tap <kbd>Space</kbd>. Let go and keep talking. <span class="combo"><kbd>Left Ctrl</kbd> + <kbd>Left Alt</kbd></span> again to finish</td></tr>
+          <tr><th scope="row">Cancel hands-free</th><td><kbd>Esc</kbd></td></tr>
+          <tr><th scope="row">Change the talk key</th><td>Bolo → Settings → Talk key → Change</td></tr>
         </tbody>
       </table>
-      <p class="use-note">Bolo lives in the system tray as the moyna, the bird with an orange beak. Double-click it for recent dictations and settings.</p>
-      <p class="use-note">Add names, brands, and unusual words in Settings under Personal dictionary so Gemini spells them your way. If a word still comes out wrong, add a fix under Always replace, such as Whisper Flow → Wispr Flow.</p>
+      <p class="after">Bolo sits in the tray as a small moyna, the black bird with the orange beak. Double-click it to see what you dictated recently or to change settings.</p>
+      <p class="after">Names Gemini keeps getting wrong? Put them in Settings under Personal dictionary. If one still comes out wrong, add a fix under Always replace, like Whisper Flow → Wispr Flow.</p>
     </section>
 
     <section aria-labelledby="h-new">
-      <h2 id="h-new">What is new in 1.1.1</h2>
+      <h2 id="h-new">What's new in 1.1.1</h2>
       <ul class="new">
         <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          <p><strong>The Updates link works for everyone.</strong> In Settings, <strong>Updates</strong> now opens this public releases page. Before, it opened a private page that showed "not found".</p>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <p><strong>The Updates link works for everyone.</strong> Settings → Updates now opens this page's releases. Before, it went to a private page and you got "not found".</p>
         </li>
         <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
-          <p><strong>A new logo, the moyna.</strong> Since 1.1.0, the tray icon follows your taskbar: dark on a light taskbar, cream on a dark one.</p>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg>
+          <p><strong>A new logo, the moyna.</strong> Since 1.1.0. It's a hill myna, the bird that repeats what it hears. On a light taskbar the tray icon is dark; on a dark one it's cream.</p>
         </li>
         <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
-          <p><strong>No more stray pastes.</strong> Since 1.1.0, if a recording has no speech in it, Bolo does not paste anything.</p>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
+          <p><strong>No more stray pastes.</strong> Since 1.1.0. Hold the keys and say nothing, and Bolo pastes nothing.</p>
         </li>
       </ul>
 
       <div class="folds">
         <details>
-          <summary>All changes in 1.0.0 to 1.1.1
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          <summary>Every change, 1.0.0 to 1.1.1
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </summary>
           <div class="fold">
-            <h3>Fixed in 1.1.1</h3>
+            <h4>Fixed in 1.1.1</h4>
             <ul>
               <li>The Updates link and the installer's support links open the public releases page.</li>
             </ul>
-            <h3>New in 1.1.0</h3>
+            <h4>New in 1.1.0</h4>
             <ul>
-              <li>New logo (moyna).</li>
-              <li>Tray icon follows the taskbar theme.</li>
-              <li>No paste when a recording has no speech.</li>
-              <li>Better speech detection: works with microphones that have a DC offset, and keeps short, quiet words.</li>
+              <li>New logo, the moyna.</li>
+              <li>The tray icon follows the taskbar: dark or cream.</li>
+              <li>No paste when a recording has no speech in it.</li>
+              <li>Better speech detection. It works with microphones that have a DC offset, and keeps short, quiet words.</li>
             </ul>
-            <h3>1.0.0, first release</h3>
+            <h4>1.0.0, the first release</h4>
             <ul>
               <li>Hold Left Ctrl + Left Alt to dictate.</li>
-              <li>English, Bangla, or both mixed; Bangla stays in Bangla script.</li>
+              <li>English, Bangla, or both mixed. Bangla stays in Bangla script.</li>
               <li>Hands-free mode.</li>
-              <li>Personal dictionary and "Always replace" fixes.</li>
+              <li>Personal dictionary and Always replace fixes.</li>
               <li>Start with Windows.</li>
-              <li>Recent dictations with Copy.</li>
-              <li>Change the talk key in Settings.</li>
+              <li>Recent dictations, each with a Copy button.</li>
+              <li>A talk key you can change in Settings.</li>
             </ul>
           </div>
         </details>
@@ -493,13 +401,13 @@
     </section>
 
     <section aria-labelledby="h-privacy">
-      <h2 id="h-privacy">Your privacy</h2>
+      <h2 id="h-privacy">Privacy</h2>
       <ul class="privacy">
-        <li>Your voice is sent straight from your PC to Google's Gemini API using your key. There is no Bolo server.</li>
-        <li>On Gemini's free tier, Google may use what you send to improve its products, and people may review it. Do not dictate anything you would not want reviewed, or use a paid Gemini key. See the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>.</li>
-        <li>Bolo watches the keyboard only to notice your talk key. It does not record or send your keystrokes.</li>
-        <li>Your API key is encrypted with Windows (DPAPI), so only your Windows account on that PC can read it.</li>
-        <li>Locking your PC stops any recording. Recordings are not saved. Recent dictations are kept in memory only and are gone when Bolo quits. The log file records timings and errors, not what you dictate.</li>
+        <li>Your voice goes from your PC straight to Google's Gemini API, using your key. There's no Bolo server in between.</li>
+        <li>On Gemini's free tier, Google may use what you send to improve its products, and people may read it. So don't dictate anything you wouldn't want someone to see, or use a paid key. Details are in the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>.</li>
+        <li>Bolo watches the keyboard for one thing: your talk key. It doesn't record or send what you type.</li>
+        <li>Your API key is encrypted with Windows (DPAPI). Only your Windows account on that PC can read it.</li>
+        <li>Locking the PC stops a recording. Recordings aren't saved anywhere. Your recent dictations live in memory and disappear when Bolo quits. The log keeps timings and errors, never your words.</li>
       </ul>
     </section>
 
@@ -507,55 +415,39 @@
       <h2 id="h-faq">Questions</h2>
       <div class="faq">
         <details>
-          <summary><h3>What is Bolo?</h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <div class="fold"><p>Bolo is a free Windows dictation app. Hold a key, speak, and let go; Bolo types what you said wherever your cursor is, in any app. It runs on Windows 10 and 11 with nothing else to install.</p></div>
+          <summary><h3>What is Bolo?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="fold"><p>A free dictation app for Windows 10 and 11. Hold a key, talk, let go, and Bolo types what you said into whatever app you're in. Nothing else to install.</p></div>
         </details>
         <details>
-          <summary><h3>Does it understand Bangla?</h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <div class="fold"><p>Yes. It understands English, Bangla, and both mixed in one sentence, and keeps Bangla in Bangla script. It removes filler words like "um" and "uh", applies your self-corrections, and fixes punctuation.</p></div>
+          <summary><h3>Does it get Bangla right?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="fold"><p>Yes. English, Bangla, or both in the same sentence, and Bangla stays in Bangla script. It also drops the "um"s and "uh"s, follows you when you correct yourself mid-sentence, and fixes punctuation.</p></div>
         </details>
         <details>
-          <summary><h3>Is it really free?</h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <div class="fold"><p>Yes. Bolo costs nothing and uses your own free Gemini API key. If Gemini's free limit runs out, wait a bit or pick another model in Settings → Load models.</p></div>
+          <summary><h3>Is it really free?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="fold"><p>Yes. Bolo costs nothing, and it runs on your own free Gemini API key. If you hit Gemini's free limit, wait a bit or pick another model in Settings → Load models.</p></div>
         </details>
         <details>
-          <summary><h3>Why does nothing appear in some apps?</h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <div class="fold"><p>Windows does not let a normal app type into apps running as administrator. Your text is still in the Bolo window's Home list: click <kbd>Copy</kbd> and paste it yourself.</p></div>
+          <summary><h3>Why doesn't the text show up in some apps?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="fold"><p>Windows won't let a normal app type into an app that runs as administrator. Your text isn't lost: open Bolo, click <kbd>Copy</kbd> next to it, and paste it yourself.</p></div>
         </details>
         <details>
-          <summary><h3>The microphone cannot be used</h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <div class="fold"><p>Open Windows Settings → Privacy &amp; security → Microphone and turn on access for desktop apps.</p></div>
+          <summary><h3>It says the microphone can't be used</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="fold"><p>Open Windows Settings → Privacy &amp; security → Microphone, and turn on access for desktop apps.</p></div>
         </details>
         <details>
-          <summary><h3>Can I use it without installing?</h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <div class="fold"><p>Yes. Download the <a href="https://github.com/ZahinArman/bolo-releases/releases/download/v1.1.1/Bolo-1.1.1-portable.zip">portable zip</a>, unzip it anywhere, and run <code>Bolo.exe</code>. It keeps its settings in the <code>Data</code> folder next to <code>Bolo.exe</code>.</p></div>
+          <summary><h3>Can I use it without installing?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="fold"><p>Yes. Get the <a href="https://github.com/ZahinArman/bolo-releases/releases/download/v1.1.1/Bolo-1.1.1-portable.zip">portable zip</a>, unzip it anywhere and run <code>Bolo.exe</code>. Settings stay in the <code>Data</code> folder next to it.</p></div>
         </details>
         <details>
-          <summary><h3>How do I check the download?</h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
+          <summary><h3>How do I check the download?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
           <div class="fold">
-            <p>Run this in PowerShell and compare the hash with <a href="https://github.com/ZahinArman/bolo-releases/releases/download/v1.1.1/SHA256SUMS.txt">SHA256SUMS.txt</a>:</p>
+            <p>In PowerShell, run this and compare the result with <a href="https://github.com/ZahinArman/bolo-releases/releases/download/v1.1.1/SHA256SUMS.txt">SHA256SUMS.txt</a>:</p>
             <code class="cmd">Get-FileHash .\Bolo-Setup-1.1.1.exe -Algorithm SHA256</code>
           </div>
         </details>
         <details>
-          <summary><h3>How do I uninstall?</h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <div class="fold"><p>Uninstall Bolo from Windows Settings → Apps. The uninstaller asks whether to delete your settings too.</p></div>
+          <summary><h3>How do I uninstall it?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="fold"><p>Windows Settings → Apps → Bolo → Uninstall. It asks if you want your settings deleted too.</p></div>
         </details>
       </div>
     </section>
@@ -563,24 +455,27 @@
     <section aria-labelledby="h-old">
       <h2 id="h-old">Earlier versions</h2>
       <ul class="versions">
-        <li>
-          <a class="v num" href="https://github.com/ZahinArman/bolo-releases/releases/tag/v1.1.0">1.1.0</a>
-          <p>New logo, the moyna. No stray pastes.</p>
-          <span class="d num">18 Dec 2026</span>
-        </li>
-        <li>
-          <a class="v num" href="https://github.com/ZahinArman/bolo-releases/releases/tag/v1.0.0">1.0.0</a>
-          <p>First release.</p>
-          <span class="d num">17 Dec 2026</span>
-        </li>
+        <li><a class="num" href="https://github.com/ZahinArman/bolo-releases/releases/tag/v1.1.0">1.1.0</a><p>New logo, the moyna. No stray pastes.</p><span class="d num">18 Dec 2026</span></li>
+        <li><a class="num" href="https://github.com/ZahinArman/bolo-releases/releases/tag/v1.0.0">1.0.0</a><p>First release.</p><span class="d num">17 Dec 2026</span></li>
       </ul>
     </section>
   </main>
 
   <footer>
-    <span>Bolo <span class="num">1.1.1</span> · Released <span class="num">18</span> December <span class="num">2026</span></span>
-    <span>No Bolo server. No tracking. · Made by <a href="https://github.com/ZahinArman">Zahin Arman</a></span>
+    <span>Bolo <span class="num">1.1.1</span>, released <span class="num">18</span> December <span class="num">2026</span></span>
+    <span>No Bolo server, no tracking. Made by <a href="https://github.com/ZahinArman">Zahin Arman</a></span>
   </footer>
 </div>
+<script>
+  // Play the hero demo once on load; Replay runs it again.
+  (function () {
+    var demo = document.getElementById("demo"), btn = document.getElementById("replay");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    function play() { demo.classList.remove("play"); void demo.offsetWidth; demo.classList.add("play"); }
+    btn.hidden = false;
+    btn.addEventListener("click", play);
+    play();
+  })();
+</script>
 </body>
 </html>
