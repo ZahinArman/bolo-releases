@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bolo: dictation for Windows, any language</title>
-<meta name="description" content="Dictation for Windows in any language, or several mixed. Drops the ums, keeps your corrections, makes lists. Text in under half a second, 130 KB app, no GPU. ৳1,499, paid once.">
+<meta name="description" content="Dictation for Windows in any language, or several mixed. Drops the ums, keeps your corrections, makes lists. Fast, 130 KB, no GPU. ৳1,499, paid once.">
 <link rel="canonical" href="https://zahinarman.github.io/bolo-releases/">
 <meta name="author" content="Zahin Arman">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -30,7 +30,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Bolo",
-  "description": "Windows dictation in any language, including several mixed in one sentence. Hold Left Ctrl + Left Alt, speak, let go. Uses your own free Gemini API key.",
+  "description": "Windows dictation in any language, including several mixed in one sentence. Hold a key, speak, let go. Uses your own free Gemini API key.",
   "url": "https://zahinarman.github.io/bolo-releases/",
   "operatingSystem": "Windows 10, Windows 11",
   "applicationCategory": "ProductivityApplication",
@@ -38,14 +38,13 @@
   "softwareVersion": "1.1.1",
   "datePublished": "2026-12-18",
   "featureList": [
-    "Hold Left Ctrl + Left Alt to dictate into any app",
+    "Hold a key to dictate into any app",
     "Any language, or several mixed in one sentence, each word in its own script, never translated",
     "Drops filler words and keeps only your correction when you change your mind",
     "Turns spoken lists into numbered lists",
-    "Types dictated AI prompts without answering them",
     "Text 0.1-0.4 s after you let go (streams while you talk); 130 KB app, no model download, no GPU",
     "Personal dictionary and Always replace fixes",
-    "Hands-free mode, changeable talk key, clipboard restored",
+    "Hands-free mode and any talk key you like",
     "No Bolo server; API key encrypted with Windows DPAPI"
   ],
   "offers": { "@type": "Offer", "price": "1499", "priceCurrency": "BDT" },
@@ -162,14 +161,12 @@
   .play .l2 { animation: l2 4.4s linear both; }
   .play .said { animation: said 4.4s var(--ease) both; }
   .play .c1 { animation: c1 4.4s linear both; }
-  .play .keys-row kbd { animation: press 4.4s linear both; }
   @keyframes pill { 0% { opacity: 0; transform: translateY(8px); } 8% { opacity: 1; transform: none; } 80% { opacity: 1; } 88%, 100% { opacity: 0; transform: none; } }
   @keyframes dot { 0%, 49.9% { background: #EF4444; } 50%, 100% { background: #FACC15; } }
   @keyframes l1 { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
   @keyframes l2 { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
   @keyframes c1 { 0%, 56% { opacity: 0; } 56.1%, 100% { opacity: 1; } }
   @keyframes said { 0%, 56% { opacity: 0; transform: translateY(4px); } 62%, 100% { opacity: 1; transform: none; } }
-  @keyframes press { 0%, 5.9% { transform: none; background: var(--fill); } 6%, 49.9% { transform: translateY(1px); background: var(--accent-soft); } 50%, 100% { transform: none; background: var(--fill); } }
 
   /* Film: switched on when the launch video exists */
   .film { margin-top: 32px; border-radius: 16px; overflow: hidden; background: #141414; aspect-ratio: 16 / 9; }
@@ -182,7 +179,6 @@
 
   kbd { display: inline-block; font: 500 .875em/1.3 var(--sans); color: var(--ink); background: var(--fill);
         border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; }
-  .combo { white-space: nowrap; }
 
   .notes { list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
   .notes li { padding: 16px 20px; }
@@ -202,11 +198,6 @@
   .fold { padding-bottom: 20px; color: var(--ink-2); }
   .notes strong { color: var(--ink); }
 
-  .keys { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-  .keys th, .keys td { padding: 14px 20px; text-align: left; vertical-align: top; }
-  .keys tr + tr th, .keys tr + tr td { border-top: 1px solid var(--line); }
-  .keys th { width: 12rem; font-weight: 500; white-space: nowrap; }
-  .keys td { color: var(--ink-2); }
 
 
   .privacy { list-style: none; display: grid; gap: 12px; }
@@ -250,10 +241,6 @@
   .fix { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; }
   .fix svg { width: 16px; height: 16px; fill: none; stroke: var(--ink-3); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
   .fix span:first-child { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--accent); }
-  .sp-h { margin-top: 40px; font: 500 1.125rem/1.4 var(--sans); }
-  .small-print { list-style: none; display: grid; gap: 12px; margin-top: 12px; }
-  .small-print li { color: var(--ink-2); }
-  .small-print strong { color: var(--ink); }
 
   /* How it compares */
   .cmp { width: 100%; border-collapse: collapse; }
@@ -283,12 +270,7 @@
     .desk { padding: 16px 16px 76px; border-radius: 12px; }
     .pill { bottom: 20px; }
     section { padding-top: 64px; }
-    .keys, .keys tbody, .keys tr, .keys th, .keys td { display: block; width: 100%; }
-    .keys tr { padding: 12px 16px; }
-    .keys tr + tr { border-top: 1px solid var(--line); }
-    .keys th, .keys td, .keys tr + tr th, .keys tr + tr td { border: none; padding: 0; white-space: normal; }
-    .keys th { margin-bottom: 4px; }
-    .ex > li { grid-template-columns: 1fr; }
+              .ex > li { grid-template-columns: 1fr; }
     .ex-head { display: none; }
     .spoken p { padding-top: 0; }
     .stats { grid-template-columns: 1fr 1fr; }
@@ -328,7 +310,7 @@
     <div class="hero">
       <div>
         <h1>Speak any language, or mix them. Bolo types it.</h1>
-        <p class="lead">Hold <span class="combo"><kbd>Left Ctrl</kbd> + <kbd>Left Alt</kbd></span>, speak, let go. Clean text appears wherever your cursor is, in any Windows app.</p>
+        <p class="lead">Hold a key, speak, let go. Clean text appears wherever your cursor is, in any Windows app.</p>
         <div class="act">
           <span class="btn soon" aria-disabled="true">Coming soon on SupportKori</span>
           <p class="meta"><s class="num"><span lang="bn">৳</span>3,999</s> <span class="num price"><span lang="bn">৳</span>1,499</span> once, updates included</p>
@@ -389,20 +371,15 @@
           <div class="spoken"><span class="lab">You say</span><p>Three things for tomorrow: first, finish the slides, second, email Rafi, and third, book the room</p></div>
           <div class="typed"><span class="lab">Bolo types</span><div class="out"><p>Three things for tomorrow:</p><ol><li>Finish the slides.</li><li>Email Rafi.</li><li>Book the room.</li></ol></div></div>
         </li>
-        <li>
-          <h3>Prompts for ChatGPT or Claude get typed, not answered</h3>
-          <div class="spoken"><span class="lab">You say</span><p>Write me a short email saying I can't make Friday's meeting</p></div>
-          <div class="typed"><span class="lab">Bolo types</span><p class="out">Write me a short email saying I can't make Friday's meeting.</p></div>
-        </li>
       </ol>
     </section>
 
     <section aria-labelledby="h-fast">
       <h2 id="h-fast">Fast on any PC</h2>
       <dl class="stats">
-        <div><dt class="num">0.1–0.4 s</dt><dd>From letting go to text, usually</dd></div>
-        <div><dt class="num">130 KB</dt><dd>The whole app, no speech model</dd></div>
-        <div><dt>No GPU</dt><dd>Old laptops are fine</dd></div>
+        <div><dt class="num">0.1–0.4 s</dt><dd>after you stop talking</dd></div>
+        <div><dt class="num">130 KB</dt><dd>smaller than a photo</dd></div>
+        <div><dt>No GPU</dt><dd>runs on any old laptop</dd></div>
       </dl>
     </section>
 
@@ -420,13 +397,6 @@
           <p class="fix"><span>Whisper Flow</span><svg viewBox="0 0 24 24" role="img" aria-label="becomes"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Wispr Flow</span></p>
         </div>
       </div>
-      <h3 class="sp-h">And the little things</h3>
-      <ul class="small-print">
-        <li><strong>Hands-free.</strong> Tap <kbd>Space</kbd> while holding the keys, let go and keep talking. Press the keys again to finish.</li>
-        <li><strong>Your clipboard stays yours.</strong> Bolo puts it back after pasting, and keeps dictations out of clipboard history.</li>
-        <li><strong>Said nothing?</strong> Nothing gets pasted.</li>
-        <li><strong>Your last 30 dictations</strong> are in the Bolo window, one click to copy.</li>
-      </ul>
     </section>
 
     <section class="wide" aria-labelledby="h-cmp">
@@ -437,7 +407,7 @@
           <tr><th scope="row">Price</th><td class="us" data-l="Bolo"><span lang="bn">৳</span>1,499 once, plus your free Gemini key</td><td data-l="Subscription apps">A monthly fee, often after a small free limit</td><td data-l="Local Whisper apps">Free, or paid once</td></tr>
           <tr><th scope="row">Download</th><td class="us" data-l="Bolo">2 MB installer, no speech model</td><td data-l="Subscription apps">No speech model</td><td data-l="Local Whisper apps">A speech model of hundreds of MB to a few GB</td></tr>
           <tr><th scope="row">Wait after speaking</th><td class="us" data-l="Bolo">Usually 0.1–0.4 s</td><td data-l="Subscription apps">Fast</td><td data-l="Local Whisper apps">Seconds on an ordinary laptop</td></tr>
-          <tr><th scope="row">Fillers, corrections, lists</th><td class="us" data-l="Bolo">Built in</td><td data-l="Subscription apps">Built in</td><td data-l="Local Whisper apps">Raw text, unless you add a second AI step</td></tr>
+          <tr><th scope="row">Fillers, corrections, lists</th><td class="us" data-l="Bolo">Built in</td><td data-l="Subscription apps">Built in</td><td data-l="Local Whisper apps">Raw text, unless you add a cleanup step</td></tr>
           <tr><th scope="row">Mixed languages</th><td class="us" data-l="Bolo">Each word in its own script</td><td data-l="Subscription apps">Varies</td><td data-l="Local Whisper apps">Often forced into one script, or translated</td></tr>
           <tr><th scope="row">Works offline</th><td class="us" data-l="Bolo">No</td><td data-l="Subscription apps">No</td><td data-l="Local Whisper apps">Yes</td></tr>
         </tbody>
@@ -455,7 +425,7 @@
     <section aria-labelledby="h-before">
       <h2 id="h-before">Before you install</h2>
       <ol class="notes">
-        <li><p><strong>Windows 10 or 11, and internet.</strong> Bolo works anywhere you can paste: Messenger, Word, Gmail, a code editor, a chat with an AI.</p></li>
+        <li><p><strong>Windows 10 or 11, and internet.</strong> Bolo works anywhere you can type.</p></li>
         <li><p><strong>You need a Gemini API key.</strong> Bolo turns your voice into text with Google's Gemini, using your own key, so there's no Bolo server in the middle. Making a key is free at <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a>. Bolo asks for it the first time it opens.</p></li>
         <li><p><strong>Windows may warn you.</strong> The installer isn't code-signed yet, so SmartScreen can say "Windows protected your PC". Click <kbd>More info</kbd>, then <kbd>Run anyway</kbd>.</p></li>
       </ol>
@@ -474,15 +444,8 @@
     <section aria-labelledby="h-faq">
       <h2 id="h-faq">Questions</h2>
       <div class="faq">
-        <details><summary><h3>Which keys do what?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-          <div class="fold"><table class="keys">
-            <tbody>
-              <tr><th scope="row">Dictate</th><td>Hold <span class="combo"><kbd>Left Ctrl</kbd> + <kbd>Left Alt</kbd></span>, speak, let go</td></tr>
-              <tr><th scope="row">Hands-free</th><td>While holding, tap <kbd>Space</kbd>, let go and keep talking. Press the keys again to finish</td></tr>
-              <tr><th scope="row">Cancel</th><td><kbd>Esc</kbd></td></tr>
-              <tr><th scope="row">Change the keys</th><td>Bolo → Settings → Talk key</td></tr>
-            </tbody>
-          </table></div></details>
+        <details><summary><h3>Which key do I hold?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="fold"><p>Left Ctrl + Left Alt to start. Change it to any key or combo in Bolo → Settings → Talk key. For long dictations, tap <kbd>Space</kbd> while holding it and let go: Bolo keeps listening until you press the key again. <kbd>Esc</kbd> cancels.</p></div></details>
         <details><summary><h3>Is it always that fast?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
           <div class="fold"><p>Usually. Your voice streams to Gemini while you talk, so the text is ready 0.1 to 0.4 seconds after you let go. If streaming fails, Bolo sends the recording the normal way, which takes about 1.5 to 3 seconds.</p></div></details>
         <details><summary><h3>What do I get for <span lang="bn">৳</span>1,499?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
