@@ -1,6 +1,6 @@
 # Bolo
 
-> Bolo is dictation for Windows 10 and 11. Hold a key (Left Ctrl + Left Alt by default, changeable), speak in any language (or mix several in one sentence), let go, and Bolo types it wherever the cursor is. ৳1,499, paid once (discounted from ৳3,999) on SupportKori (coming soon), updates included. Current version: 1.2.0 (19 December 2026).
+> Bolo is dictation for Windows 10 and 11. Hold a key (Left Ctrl + Left Alt by default, changeable), speak in any language (or mix several in one sentence), let go, and Bolo types it wherever the cursor is. ৳1,499, paid once (discounted from ৳3,999) on SupportKori (coming soon), updates included. Current version: 1.3.0 (19 December 2026).
 
 ## Facts
 
@@ -8,7 +8,8 @@
 - On Gemini's free tier, Google may use and review what is sent.
 - Any language, several mixed in one sentence; each word stays in its own script, never translated.
 - Drops filler words, keeps only the final version when the speaker corrects themselves, fixes punctuation, turns spoken lists into numbered lists. Personal dictionary and Always replace fixes.
-- Text 0.1-0.4 s after letting go (audio streams to Gemini Live while you talk; a normal request fallback takes about 1.5-3 s). The app is 360 KB: no speech model download, no GPU. Needs internet.
+- Text 0.1-0.4 s after letting go (audio streams to Gemini Live while you talk; a normal request fallback takes about 1.5-3 s). The app is 374 KB: no speech model download, no GPU. Needs internet.
+- The Air interface lets you set the talk key during setup or later in Settings. Click the microphone on Home to dictate into Recent and copy the result.
 - Hands-free: tap Space while holding the keys; press the keys again to finish; Esc cancels.
 - Not code-signed yet, so SmartScreen may warn: More info, Run anyway.
 
