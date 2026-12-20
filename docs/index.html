@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bolo: dictation for Windows, any language</title>
-<meta name="description" content="Dictation for Windows in any language, or several mixed. Drops the ums, keeps your corrections, makes lists. Fast, 374 KB, no GPU. ৳1,499, paid once.">
+<meta name="description" content="Dictation for Windows in any language, or several mixed. Drops the ums, keeps your corrections, makes lists. Fast, 393 KB, no GPU. ৳1,499, paid once.">
 <link rel="canonical" href="https://zahinarman.github.io/bolo-releases/">
 <meta name="author" content="Zahin Arman">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -35,15 +35,15 @@
   "operatingSystem": "Windows 10, Windows 11",
   "applicationCategory": "ProductivityApplication",
   "isAccessibleForFree": false,
-  "softwareVersion": "1.3.0",
-  "datePublished": "2026-12-19",
+  "softwareVersion": "1.4.0",
+  "datePublished": "2026-12-20",
   "featureList": [
     "Hold a key to dictate into any app",
     "Click the Home microphone to dictate into Recent and copy the text",
     "Any language, or several mixed in one sentence, each word in its own script, never translated",
     "Drops filler words and keeps only your correction when you change your mind",
     "Turns spoken lists into numbered lists",
-    "Text 0.1-0.4 s after you let go (streams while you talk); 374 KB app, no model download, no GPU",
+    "Text 0.1-0.4 s after you let go (streams while you talk); 393 KB app, no model download, no GPU",
     "Personal dictionary and Always replace fixes",
     "Hands-free mode and any talk key you like",
     "No Bolo server; API key encrypted with Windows DPAPI"
@@ -139,14 +139,18 @@
   [lang="bn"] [lang="en"] { font-family: var(--sans); }
   .c0 { opacity: 0; margin-left: 0; margin-right: -3.5px; }
   .caret { display: inline-block; width: 1.5px; height: 1.15em; margin-left: 2px; vertical-align: -.2em; background: var(--ink); }
-  .pill { position: absolute; left: 0; right: 0; bottom: 28px; margin-inline: auto; width: fit-content;
-          display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 18px 0 16px; border-radius: 18px;
-          background: #18181B; color: #fff; font: 600 .8125rem/1 "Segoe UI", system-ui, sans-serif;
-          box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 6px 16px rgba(0, 0, 0, .18); opacity: 0; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; background: #EF4444; }
-  .labels { display: grid; }
-  .labels span { grid-area: 1 / 1; }
-  .labels .l2 { opacity: 0; }
+  .pill { position: absolute; left: 0; right: 0; bottom: 28px; margin-inline: auto; width: 124px; height: 36px; opacity: 0; }
+  .cap { position: absolute; inset: 0; margin-inline: auto; width: 124px; border-radius: 18px; overflow: hidden;
+         background: #171C25; border: 1px solid #424C59; box-shadow: 0 6px 16px rgba(0, 0, 0, .18); }
+  .wvw { position: absolute; inset: 0; -webkit-mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+                                               mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); }
+  .wv { position: absolute; left: 0; top: 0; width: 248px; height: 34px; overflow: visible; }
+  .wv path { fill: none; stroke: #5BCBFF; stroke-width: 1.5; stroke-linecap: round; }
+  .bird { position: absolute; left: 50%; top: 50%; width: 22px; height: 16px; margin: -8px 0 0 -11px; overflow: visible;
+          filter: drop-shadow(0 0 1.5px #000); }
+  .ring { position: absolute; left: 50%; top: 0; width: 36px; height: 36px; margin-left: -18px; border-radius: 50%; opacity: 0;
+          background: conic-gradient(rgba(91, 203, 255, 0) 0deg 200deg, #5BCBFF 352deg, rgba(91, 203, 255, 0) 360deg);
+          -webkit-mask: radial-gradient(circle, transparent 16.2px, #000 16.5px); mask: radial-gradient(circle, transparent 16.2px, #000 16.5px); }
   .keys-row { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 12px; font-size: .8125rem; color: var(--ink-3); }
   .replay { all: unset; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--ink-3); border-radius: 6px; padding: 4px 6px; margin-right: -6px;
             transition: color .16s var(--ease); }
@@ -156,16 +160,23 @@
   .replay svg { width: 14px; height: 14px; }
 
   /* One run of the demo: hold the keys, listen, write, paste */
+  /* Listening: the wave follows the voice behind the bird. Let go: the capsule closes into a circle around the bird,
+     a blue arc travels its edge, and the circle shrinks away as the text lands. */
   .play .pill { animation: pill 4.4s var(--ease) both; }
-  .play .dot { animation: dot 4.4s linear both; }
-  .play .l1, .play .c0 { animation: l1 4.4s linear both; }
-  .play .l2 { animation: l2 4.4s linear both; }
+  .play .cap { animation: cap 4.4s var(--ease) both; }
+  .play .wv { animation: flow .9s linear infinite, voice 4.4s linear both; }
+  .play .ring { animation: ring 4.4s linear both, spin 1.1s linear infinite; }
+  .play .c0 { animation: l1 4.4s linear both; }
   .play .said { animation: said 4.4s var(--ease) both; }
   .play .c1 { animation: c1 4.4s linear both; }
-  @keyframes pill { 0% { opacity: 0; transform: translateY(8px); } 8% { opacity: 1; transform: none; } 80% { opacity: 1; } 88%, 100% { opacity: 0; transform: none; } }
-  @keyframes dot { 0%, 49.9% { background: #EF4444; } 50%, 100% { background: #FACC15; } }
+  @keyframes pill { 0% { opacity: 0; transform: translateY(8px); } 6% { opacity: 1; transform: none; } 56% { opacity: 1; transform: none; } 60%, 100% { opacity: 0; transform: scale(.6); } }
+  @keyframes cap { 0%, 50% { width: 124px; } 53%, 100% { width: 36px; } }
+  @keyframes flow { to { transform: translateX(-124px); } }
+  @keyframes voice { 0% { opacity: 0; } 8% { opacity: 1; scale: 1 .25; } 14% { scale: 1 1; } 20% { scale: 1 .55; } 27% { scale: 1 .95; } 33% { scale: 1 .4; }
+                     39% { scale: 1 1; } 45% { scale: 1 .6; } 50% { opacity: 1; scale: 1 .8; } 52%, 100% { opacity: 0; scale: 1 .1; } }
+  @keyframes ring { 0%, 52.5% { opacity: 0; } 54%, 100% { opacity: 1; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
   @keyframes l1 { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
-  @keyframes l2 { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
   @keyframes c1 { 0%, 56% { opacity: 0; } 56.1%, 100% { opacity: 1; } }
   @keyframes said { 0%, 56% { opacity: 0; transform: translateY(4px); } 62%, 100% { opacity: 1; transform: none; } }
 
@@ -332,7 +343,7 @@
         </div>
       </div>
 
-      <figure class="demo" id="demo" aria-label="Bolo at work: a pill says Listening, then Writing, and the sentence appears">
+      <figure class="demo" id="demo" aria-label="Bolo at work: a small capsule with a moving wave listens, closes into a circle, and the sentence appears">
         <div class="desk">
           <div class="win" aria-hidden="true">
             <div class="win-bar">
@@ -346,7 +357,17 @@
             <div class="win-to">To<span>Rafi</span></div>
             <div class="win-body"><span class="caret c0"></span><span class="said" lang="bn">কালকের <span lang="en">meeting</span> টা চারটায়। <span lang="en">Slides</span> গুলো আজ রাতেই পাঠিয়ে দিচ্ছি।</span><span class="caret c1"></span></div>
           </div>
-          <div class="pill" aria-hidden="true"><span class="dot"></span><span class="labels"><span class="l1">Listening…</span><span class="l2">Writing…</span></span></div>
+          <div class="pill" aria-hidden="true">
+            <div class="cap">
+              <div class="wvw"><svg class="wv" viewBox="0 0 248 34">
+                <path d="M0,17 q10.333,-22 20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0"/>
+                <path d="M-7,17 q10.333,14 20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0" opacity=".55"/>
+                <path d="M-14,17 q10.333,-9 20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0 t20.667,0" opacity=".35"/>
+              </svg></div>
+            </div>
+            <span class="ring"></span>
+            <svg class="bird" viewBox="0 0 28 19.5"><path d="M1,18 L16,2.6 19,2 21,3.2 26.5,5.3 23.5,6.2 26,7.3 21.4,8.6 20.3,12 17,15.5 11.7,17.3 1,18 Z M5,17.5 L15,10 M21,3.2 L21.4,8.6" fill="none" stroke="#EDF9FF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          </div>
         </div>
         <figcaption class="keys-row">
           <button class="replay" type="button" id="replay" hidden>
@@ -393,7 +414,7 @@
       <h2 id="h-fast">Fast on any PC</h2>
       <dl class="stats">
         <div><dt class="num">0.1–0.4 s</dt><dd>after you stop talking</dd></div>
-        <div><dt class="num">374 KB</dt><dd>smaller than a photo</dd></div>
+        <div><dt class="num">393 KB</dt><dd>smaller than a photo</dd></div>
         <div><dt>No GPU</dt><dd>runs on any old laptop</dd></div>
       </dl>
     </section>
@@ -483,6 +504,7 @@
     <section aria-labelledby="h-old">
       <h2 id="h-old">Releases</h2>
       <ul class="versions">
+        <li><a class="num" href="https://github.com/ZahinArman/bolo-releases/releases/tag/v1.4.0">1.4.0</a><p>A live wave behind the bird while you speak, and a circle that clears as your text lands.</p><span class="d num">20 Dec 2026</span></li>
         <li><a class="num" href="https://github.com/ZahinArman/bolo-releases/releases/tag/v1.3.0">1.3.0</a><p>Choose your shortcut during setup and dictate into Recent from Home.</p><span class="d num">19 Dec 2026</span></li>
       </ul>
     </section>
