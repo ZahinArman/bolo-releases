@@ -1,6 +1,6 @@
 # Bolo
 
-> Bolo is dictation for Windows 10 and 11. Hold a key (Left Ctrl + Left Alt by default, changeable), speak in any language (or mix several in one sentence), let go, and Bolo types it wherever the cursor is. ৳999, paid once (discounted from ৳1,999) on SupportKori (https://www.supportkori.com/zahinarman/extras/bolo-vzro), updates included. Current version: 1.5.0 (21 December 2026).
+> Bolo is dictation for Windows 10 and 11. Hold a key (Left Ctrl + Left Alt by default, changeable), speak in any language (or mix several in one sentence), let go, and Bolo types it wherever the cursor is. Pay once on SupportKori (https://www.supportkori.com/zahinarman/extras/bolo-vzro), updates included. Current version: 1.5.0 (21 December 2026).
 
 ## Facts
 
